@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Driftboard — a fast, messy place to catch ideas before they disappear.">
+  <title>Driftboard — Catch the spark</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section class="landing" id="landing" aria-labelledby="hero-title">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="#landing" aria-label="Driftboard home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          driftboard
+        </a>
+        <span class="nav-note">A quiet place for loud thoughts.</span>
+      </nav>
+
+      <div class="hero">
+        <p class="eyebrow"><span></span> Your ideas don’t need to be ready</p>
+        <h1 id="hero-title">Catch the spark.<br><em>Sort it later.</em></h1>
+        <p class="hero-copy">A loose, living space for half-thoughts, big questions, and the strange little ideas that might become something.</p>
+        <button class="open-board" id="openBoard" type="button">
+          <span>Open blackboard</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <div class="floating-note note-one" aria-hidden="true">What if the menu<br>changed with the weather?</div>
+      <div class="floating-note note-two" aria-hidden="true">tiny experiments<br>→ big directions</div>
+      <div class="scribble" aria-hidden="true">
+        <svg viewBox="0 0 150 80"><path d="M5 57C25 12 67 72 88 29c17-34 40-6 57-22"/></svg>
+      </div>
+      <p class="footer-whisper">No folders. No pressure. Just begin.</p>
+    </section>
+
+    <section class="board-view" id="boardView" aria-labelledby="board-title" hidden>
+      <header class="board-header">
+        <div>
+          <p class="board-date" id="boardDate"></p>
+          <h2 id="board-title">Avery’s blackboard</h2>
+        </div>
+        <div class="board-actions">
+          <label class="board-search"><span aria-hidden="true">⌕</span><input id="searchNotes" type="search" placeholder="Find ideas" aria-label="Find ideas"></label>
+          <span class="saved-state" id="savedState">Saved locally</span>
+          <button class="text-button" id="clearBoard" type="button">Clear board</button>
+          <button class="close-board" id="closeBoard" type="button" aria-label="Close blackboard">×</button>
+        </div>
+      </header>
+
+      <aside class="tool-dock" aria-label="Board tools">
+        <button class="tool is-active" type="button" data-tool="select" aria-label="Move ideas" title="Move ideas (V)"><span>↖</span><small>Move</small></button>
+        <button class="tool" type="button" data-tool="note" aria-label="Add idea" title="Add idea (N)"><span>▰</span><small>Idea</small></button>
+        <button class="tool" type="button" data-tool="list" aria-label="Add list" title="Add list (L)"><span>☷</span><small>List</small></button>
+        <button class="tool" type="button" data-tool="draw" aria-label="Draw" title="Draw (D)"><span>⌁</span><small>Draw</small></button>
+        <button class="tool" type="button" data-tool="connect" aria-label="Add line" title="Connect with a line (C)"><span>⌯</span><small>Line</small></button>
+        <span class="tool-divider"></span>
+        <button class="tool voice-tool" id="voiceButton" type="button" aria-label="Capture idea with voice" title="Voice capture"><span class="mic-icon">●</span><small>Voice</small></button>
+      </aside>
+
+      <div class="context-panel" id="contextPanel">
+        <div><span class="panel-label">Tool</span><strong id="toolName">Move things around</strong></div>
+        <div class="swatches" aria-label="Note color">
+          <button class="swatch is-active" style="--swatch:#ffb7cc" data-color="#ffb7cc" aria-label="Pink"></button>
+          <button class="swatch" style="--swatch:#b7dafc" data-color="#b7dafc" aria-label="Blue"></button>
+          <button class="swatch" style="--swatch:#d9ff43" data-color="#d9ff43" aria-label="Green"></button>
+          <button class="swatch" style="--swatch:#ffdf74" data-color="#ffdf74" aria-label="Yellow"></button>
+          <button class="swatch" style="--swatch:#d3bdf2" data-color="#d3bdf2" aria-label="Purple"></button>
+        </div>
+      </div>
+
+      <div class="board-canvas" id="boardCanvas">
+        <div class="board-intro" id="boardIntro">
+          <p>Start anywhere.</p>
+          <span>Click the board or use the box below.</span>
+        </div>
+        <svg class="connections-layer" id="connectionsLayer" aria-hidden="true"></svg>
+        <canvas class="drawing-layer" id="drawingLayer" aria-label="Freehand drawing layer"></canvas>
+        <div id="notesLayer" aria-live="polite"></div>
+      </div>
+
+      <div class="zoom-control" aria-label="Zoom controls">
+        <button id="zoomOut" type="button" aria-label="Zoom out">−</button><span id="zoomValue">100%</span><button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+      </div>
+
+      <div class="voice-toast" id="voiceToast" role="status" hidden><span class="voice-wave"><i></i><i></i><i></i><i></i></span><span id="voiceStatus">Listening…</span><button id="stopVoice" type="button">Done</button></div>
+      <div class="action-toast" id="actionToast" role="status" hidden></div>
+
+      <form class="capture-bar" id="captureForm">
+        <label class="sr-only" for="ideaInput">Write an idea</label>
+        <input id="ideaInput" type="text" maxlength="180" autocomplete="off" placeholder="Drop a thought here…">
+        <button type="submit">Add to board <span aria-hidden="true">↵</span></button>
+      </form>
+      <p class="board-hint">Drag notes · draw freely · connect related thoughts · double-click to edit</p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
